@@ -1,123 +1,114 @@
-# 🫖 Tea Pot Transcription Bot
+<div align="center">
 
-A real-time, stenographer-grade Discord bot that brews up exact voice channel transcriptions into timestamped, speaker-attributed text logs and dedicated meeting threads per server.
+  <img src="tea_pot_icon.png" alt="Tea Pot Transcription Bot Logo" width="112" height="112" style="border-radius:24px; box-shadow: 0 10px 25px rgba(16,185,129,0.28);" />
 
----
+  # Tea Pot Transcription Bot
+  ### Real-Time Discord Voice Transcription &bull; Speaker Attribution &bull; Per-Session Threads
 
-## ✨ Features
+  [![Repository](https://img.shields.io/badge/Repository-tea--pot--transcription--bot-0F172A?style=for-the-badge&logo=github&logoColor=white)](https://github.com/htxbby313/tea-pot-transcription-bot)
+  [![STT Engines](https://img.shields.io/badge/STT-OpenAI%20Whisper%20%7C%20Deepgram%20Nova--2-10B981?style=for-the-badge&logo=openai&logoColor=white)](transcriber.py)
+  [![Deployment](https://img.shields.io/badge/Deployment-Docker%20%7C%201--Click%20Launchers-2563EB?style=for-the-badge&logo=docker&logoColor=white)](Dockerfile)
+  [![Ownership](https://img.shields.io/badge/Ownership-Privately%20Owned-E05A47?style=for-the-badge)](TERMS.md)
 
-- 🫖 **Activity / Music Bot Style Summon**: Call Tea Pot into any voice channel with `/join`, `/transcribe`, or by mentioning `@Tea Pot join`.
-- 🗣️ **Exact Speaker Attribution & Timestamps**: Accurately tracks who is speaking and posts lines formatted like:
-  `🕒 14:22:05 | 🗣️ Alice: "Let's kick off the sprint review."`
-- 🧵 **Server-Specific Channel & Per-Session Threads**:
-  - Automatically manages a `#tea-pot-transcripts` channel in every server.
-  - Automatically creates a dedicated public thread for every VC session (`🫖 [YYYY-MM-DD HH:MM] General`).
-- 📢 **Audible Transparency & Notifications**:
-  - Announces itself in the text channel with a transparency disclaimer.
-  - Plays an audible voice chime in the VC (*"Tea Pot Transcription is now active in this channel"*) to ensure all participants are aware.
+  <p align="center">
+    <strong>Explore Tea Pot:</strong> <a href="https://github.com/htxbby313/tea-pot-transcription-bot"><strong>github.com/htxbby313/tea-pot-transcription-bot</strong></a> &bull; <a href="web/index.html"><strong>Landing Page Source</strong></a>
+  </p>
 
-- ⚡ **Dual Cloud STT Engine Support**:
-  - **OpenAI Whisper API** (`whisper-1`) for verbatim accuracy.
-  - **Deepgram Nova-2** for streaming, real-time speed.
-- 📄 **Automatic Meeting Minutes & Transcript Export**:
-  - Uploads a full `.txt` transcript file when the session ends or when `/export` is run.
-  - Generates speaker participation statistics (duration, line counts per person).
-- 🚪 **Auto-Disconnect**: Detects when the voice channel becomes empty, finalizes the transcript, archives the thread, and leaves gracefully.
-- 📦 **Downloadable & Distributable**: Portable setup with 1-click launchers (`start.bat`, `start.sh`) and Docker.
+</div>
 
 ---
 
-## 🚀 Quick Start Guide
+## 🧭 About Tea Pot Transcription Bot
 
-### 1. Create your Discord Bot Application
+**Tea Pot** is a real-time, stenographer-grade Discord voice channel transcription bot that turns live voice conversations into timestamped, speaker-attributed meeting logs, dedicated session threads, and exportable `.txt` minutes.
 
-1. Go to the [Discord Developer Portal](https://discord.com/developers/applications) and click **New Application**.
-2. Give your bot a name (e.g., `Sonographer Transcriber`).
-3. Navigate to the **Bot** tab on the left:
-   - Click **Reset Token** (or **Copy Token**) and save your `DISCORD_BOT_TOKEN`.
-   - Scroll down to **Privileged Gateway Intents** and enable:
-     - ✅ **SERVER MEMBERS INTENT**
-     - ✅ **MESSAGE CONTENT INTENT**
-4. Navigate to **OAuth2** ➡️ **URL Generator**:
-   - **Scopes**: select `bot` and `applications.commands`
-   - **Bot Permissions**:
-     - *General Permissions*: `Manage Channels` (for auto-creating `#voice-transcripts`), `View Channels`
-     - *Text Permissions*: `Send Messages`, `Create Public Threads`, `Send Messages in Threads`, `Attach Files`, `Read Message History`
-     - *Voice Permissions*: `Connect`, `Speak`, `Use Voice Activity`
-5. Copy the generated **Invite URL** and paste it into your browser to invite the bot to your server!
+Built around **audible two-party consent transparency**, dual cloud Speech-to-Text adapters (**OpenAI Whisper** and **Deepgram Nova-2**), tiered retention controls, and a companion web landing page, Tea Pot makes community calls, sprint reviews, and gaming sessions effortless to document and search.
+
+### Transparency & Consent Standard
+* **Audible Voice Channel Chime:** Automatically announces *"Tea Pot Transcription is now active in this channel"* upon joining so every participant is informed.
+* **Channel Transparency Notice:** Posts an explicit disclosure message inside `#tea-pot-transcripts` at session start.
+* **Server-Scoped Session Threads:** Isolates each voice session into its own dedicated public thread (`🫖 [YYYY-MM-DD HH:MM] Channel`) and archives cleanly on disconnect.
 
 ---
 
-### 2. Configure Environment (`.env`)
+## ⚡ Core Sections & Signature Features
 
-1. Copy `.env.example` to `.env`:
-   ```bash
-   cp .env.example .env
-   ```
-2. Open `.env` and fill in your keys:
-   ```env
-   DISCORD_BOT_TOKEN=your_bot_token_here
-   STT_PROVIDER=openai   # or 'deepgram'
-   OPENAI_API_KEY=sk-... # or DEEPGRAM_API_KEY=...
-   ```
+### 1. Real-Time Speaker-Attributed Voice Transcription
+Tea Pot captures live Discord voice frames via a dedicated audio sink, segments speech cleanly, and streams verbatim speaker-attributed lines with timestamps directly into your session thread.
 
----
+<div align="center">
+  <img src="tea_pot_banner.png" alt="Tea Pot Transcription Bot Banner" width="100%" style="border-radius:16px; margin: 12px 0; box-shadow: 0 10px 25px rgba(0,0,0,0.15);" />
+  <p><em>Stenographer-grade Discord voice transcription with dual STT engine support and automated meeting exports.</em></p>
+</div>
 
-### 3. Run the Bot
-
-#### Windows (1-Click)
-Double-click **`start.bat`**. It will automatically configure the Python virtual environment, install dependencies, and boot the bot!
-
-#### Linux / macOS
-```bash
-chmod +x start.sh
-./start.sh
-```
-
-#### Docker (Optional)
-```bash
-docker compose up -d
-```
+* **Slash Commands & Mentions:** Summon with `/join`, `/transcribe`, or `@Tea Pot join`; control live sessions via `/pause`, `/resume`, `/status`, `/export`, and `/leave`.
+* **Dual STT Providers:** Switch cleanly between **OpenAI Whisper** (`whisper-1`) for verbatim accuracy and **Deepgram Nova-2** for low-latency streaming.
+* **Auto-Disconnect & Archiving:** Detects empty voice channels, finalizes speaker participation stats, uploads the `.txt` transcript, and archives the thread automatically.
 
 ---
 
-## 📋 Commands
+### 2. Tiered Retention, Exports & Companion Landing Site
+Includes configurable session tier management (`tier_manager.py`), speaker participation metrics, legal notices (`PRIVACY.md`, `TERMS.md`), and a standalone web landing page under `web/`.
 
-| Command | Shortcut / Mention | Description |
-| :--- | :--- | :--- |
-| `/join` or `/transcribe` | `@Bot join` | Summons the bot into your current voice channel and starts transcribing |
-| `/leave` | `@Bot leave` | Stops transcribing, posts summary & transcript `.txt` file, and leaves VC |
-| `/status` | — | Shows live session duration, lines recorded, and active speakers |
-| `/pause` | — | Temporarily pauses transcription |
-| `/resume` | — | Resumes transcription |
-| `/export` | — | Downloads the current transcript file without ending the session |
-| `/help` | `@Bot help` | Displays full instructions and command list |
+* **One-Click Transcript Export:** Generates formatted `.txt` meeting logs with duration and speaker line counts on `/leave` or `/export`.
+* **Tiered Retention Engine:** Manages plan tiers and retention rules cleanly across multi-guild deployments.
+* **Standalone Web Presence:** Includes responsive HTML/CSS/JS marketing and legal pages (`web/index.html`, `web/privacy.html`, `web/tos.html`).
 
 ---
 
-## 📁 Project Structure
+## 🔒 Proprietary Ownership & Intellectual Property
 
-```
-discord-transcriber-bot/
-├── bot.py                  # Main entrypoint, slash commands & event listeners
-├── session_manager.py      # Multi-guild session tracker, thread creator & exporter
-├── audio_sink.py           # Real-time voice receiver & speech segmenter
-├── transcriber.py          # OpenAI Whisper & Deepgram STT adapters
-├── announcer.py            # Audible VC chime & TTS generator
-├── config.py               # Settings loader and validator
-├── requirements.txt        # Python dependency manifest
-├── start.bat               # 1-click Windows runner
-├── start.sh                # Linux / macOS runner
-├── Dockerfile              # Container image configuration
-├── docker-compose.yml      # Container orchestration
-├── .env.example            # Environment variables template
-└── README.md               # Documentation
+> ### ⚠️ PROPRIETARY NOTICE & ALL RIGHTS RESERVED
+> **Tea Pot Transcription Bot**, including its Python bot architecture, audio capture pipeline, session manager, tier controls, branding assets, and companion web pages, is **privately owned by Coleman & Co Holdings LLC**.
+>
+> **The intellectual property and proprietary rights to these systems belong exclusively to Tay Coleman / Coleman & Co Holdings LLC.**
+>
+> * **Terms & Privacy:** Refer to [TERMS.md](TERMS.md) and [PRIVACY.md](PRIVACY.md) for usage terms and data handling standards.
+
+---
+
+## 🛠️ Platform Architecture & Quick Start
+
+### Tech Stack
+* **Bot & Audio Engine:** Python (`bot.py`, `session_manager.py`, `audio_sink.py`, `announcer.py`, `tier_manager.py`).
+* **Speech-to-Text:** OpenAI Whisper API (`whisper-1`) and Deepgram Nova-2 (`transcriber.py`).
+* **Web Landing Page:** HTML5, CSS3, Vanilla JavaScript (`web/`).
+* **Containers & Launchers:** Docker (`Dockerfile`, `docker-compose.yml`), `start.bat`, `start.sh`.
+
+### Local Development Setup
+
+```powershell
+# 1. Clone and enter the repository
+git clone https://github.com/htxbby313/tea-pot-transcription-bot.git
+cd tea-pot-transcription-bot
+
+# 2. Configure environment variables
+Copy-Item .env.example .env
+
+# 3. Launch on Windows (1-Click) or Docker
+.\start.bat
+# or: docker compose up -d
 ```
 
 ---
 
-## 🔒 Privacy & Transparency Notice
-This bot is designed to be fully compliant with two-party consent and transparency principles. When joining a voice channel:
-1. It sends a message in the text channel indicating active transcription.
-2. It plays an audible chime in the voice channel stating *"Voice transcription is now active"*.
-3. Transcripts are scoped strictly to the server's dedicated `#voice-transcripts` channel.
+## 🌐 Quick Links & Resources
+
+* **GitHub Repository:** [https://github.com/htxbby313/tea-pot-transcription-bot](https://github.com/htxbby313/tea-pot-transcription-bot)
+* **Privacy Policy:** [PRIVACY.md](PRIVACY.md)
+* **Terms of Service:** [TERMS.md](TERMS.md)
+* **Environment Reference:** [.env.example](.env.example)
+
+---
+
+## 🏢 Business & Contact Details
+
+* **Operating Entity:** Coleman & Co Holdings LLC
+* **Founder:** Tay Coleman
+* **Inquiries:** [colemanantheus@gmail.com](mailto:colemanantheus@gmail.com)
+
+---
+
+<div align="center">
+  <sub>&copy; 2026 Coleman &amp; Co Holdings LLC. All Rights Reserved. Built for clear, transparent voice documentation on Discord.</sub>
+</div>
