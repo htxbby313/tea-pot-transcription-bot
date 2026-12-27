@@ -112,3 +112,4 @@ Copy-Item .env.example .env
 <div align="center">
   <sub>&copy; 2026 Coleman &amp; Co Holdings LLC. All Rights Reserved. Built for clear, transparent voice documentation on Discord.</sub>
 </div>
+
